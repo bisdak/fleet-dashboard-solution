@@ -4,6 +4,37 @@ A technical task for candidates applying to SolidGPS.
 
 ---
 
+## My Approach
+
+### How I Used AI
+
+I used AI as a collaborative partner throughout the development process. Rather than generating the entire solution at once, I worked iteratively:
+
+1. **Planning** — I asked the AI to analyze the CSV data structure and identify edge cases before writing any code. This revealed 5 intentionally broken records (TRK031–TRK035) that required special handling.
+
+2. **Implementation** — I built the solution piece by piece: CSV parsing first, then HTML generation, then interactivity (sorting, search, pagination). Each feature was validated before moving to the next.
+
+3. **Iterative refinement** — I used AI to review each feature addition, ensuring it maintained the stdlib-only constraint and didn't break existing functionality.
+
+### Colour/Status Logic
+
+I chose a **traffic-light inspired palette** that maps intuitively to fleet status:
+
+| Status | Colour | Rationale |
+|--------|--------|-----------|
+| Active | Green (#22c55e) | "Go" — vehicle is operating normally |
+| Idle | Yellow (#eab308) | "Caution" — on but not moving, may need attention |
+| Low Battery | Orange (#f97316) | "Warning" — requires intervention soon |
+| Offline | Red (#ef4444) | "Stop" — not communicating, urgent |
+
+This colour scheme leverages universal associations (green=good, red=problem) so a fleet manager can scan the dashboard and immediately assess fleet health without reading labels.
+
+### One Thing I'd Add for a Real Product
+
+**Real-time updates via WebSocket polling.** In production, GPS devices report every few seconds. I'd add a lightweight server (e.g., Flask + Socket.IO) that pushes updates to the browser, so the dashboard refreshes automatically without requiring a page reload. This would give fleet managers true situational awareness rather than a snapshot.
+
+---
+
 ## The Task
 
 You have been given `fleet_status.csv` — a real-world snapshot of 30 GPS tracking devices currently in the field across Australia.
@@ -45,18 +76,13 @@ Your `fleet_dashboard.html` must include:
 
 ---
 
-## Submission
+## Running the Script
 
-Create a **public GitHub repository** containing:
+```bash
+python3 fleet_dashboard.py
+```
 
-- Your script (`fleet_dashboard.py` or similar)
-- Your output (`fleet_dashboard.html`)
-- A `README.md` with a section titled **"My Approach"** that answers:
-  - How you used AI to complete this task
-  - What colour/status logic you chose and why
-  - One thing you would add if this were a real product
-
-Paste the GitHub link in your application.
+This will generate `fleet_dashboard.html` in the current directory. Open it in any browser.
 
 ---
 
